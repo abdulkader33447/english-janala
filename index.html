@@ -31,20 +31,26 @@
             <li
               class="text-[#422AD5] border-[1px] rounded-sm hover:bg-[#422AD5] hover:text-white"
             >
-              <a><i class="fa-solid fa-circle-question mt-[5px]"></i>Link</a>
+            <button id="btn-faq" class="btn text-[#422AD5] border-[1px] rounded-sm hover:bg-[#422AD5] hover:text-white">
+              <i class="fa-solid fa-circle-question mt-[5px]"></i>Link
+            </button>
+            </li>
+            
+            <li
+              class="text-[#422AD5] border-[1px] rounded-sm hover:bg-[#422AD5] hover:text-white"
+            >
+              <button id="btn-learn" class="btn text-[#422AD5] border-[1px] rounded-sm hover:bg-[#422AD5] hover:text-white">
+                <i class="fa-solid fa-book-open mt-[5px]"></i>Link
+              </button>
             </li>
             <li
               class="text-[#422AD5] border-[1px] rounded-sm hover:bg-[#422AD5] hover:text-white"
             >
-              <a><i class="fa-solid fa-book-open mt-[5px]"></i>Link</a>
-            </li>
-            <li
-              class="text-[#422AD5] border-[1px] rounded-sm hover:bg-[#422AD5] hover:text-white"
-            >
-              <a
-                ><i class="fa-solid fa-arrow-right-from-bracket mt-[5px]"></i
-                >Logout</a
-              >
+            <button class="btn text-[#422AD5] border-[1px] rounded-sm hover:bg-[#422AD5] hover:text-white">
+              <i class="fa-solid fa-arrow-right-from-bracket mt-[5px]"></i
+                >Logout
+            </button>
+              
             </li>
           </ul>
         </div>
@@ -85,35 +91,46 @@
       </div>
       <div><img src="assets/hero-student.png" alt="" /></div>
     </div>
-<!-- FAQ -->
 
-<div id="faq" class="w-11/12 flex flex-col gap-4 mx-auto mt-14">
+<!-- let's learn vocab -->
+<div class="w-11/12 mx-auto mt-32">
+  <h1 class="text-3xl font-semibold text-center mb-12"><span class="text-[#00BCFF]">Let's</span> Learn Vocabularies</h1>
+  <button class="btn">lesson-1</button>
+  <div class="bg-[#F8F8F8] rounded-md py-14 ">
+    <p class="text-center text-[10px] text-[#79716B] mb-3">আপনি এখনো কোন Lesson Select করেন ন</p>
+    <h2 class="text-center text-xl font-semibold">একটি Lesson Select করুন।</h2>
+  </div>
+</div>
+
+<!-- FAQ -->
+<div id="faq" class="w-11/12 flex flex-col mx-auto mt-32">
+  <h1 class="text-3xl text-center font-semibold mb-7"><span class="text-[#00BCFF]">Frequently</span> Asked Questions</h1>
   <!-- accordion 1 -->
-  <div class="collapse collapse-plus bg-base-100 border border-base-300">
+  <div class="collapse collapse-plus bg-base-100 border border-base-300 mb-4">
     <input type="radio" name="my-accordion-3" checked="checked" />
     <div class="collapse-title font-semibold">what is the difference between var, let, and const?</div>
     <div class="collapse-content text-sm">Click the "Sign Up" button in the top right corner and follow the registration process.</div>
   </div>
   <!-- accordion 2 -->
-  <div class="collapse collapse-plus bg-base-100 border border-base-300">
+  <div class="collapse collapse-plus bg-base-100 border border-base-300 mb-4">
     <input type="radio" name="my-accordion-3" />
     <div class="collapse-title font-semibold"> what is the difference between map(), forEach(), and filter()?</div>
     <div class="collapse-content text-sm">Click on "Forgot Password" on the login page and follow the instructions sent to your email.</div>
   </div>
   <!-- accordion 3 -->
-  <div class="collapse collapse-plus bg-base-100 border border-base-300">
+  <div class="collapse collapse-plus bg-base-100 border border-base-300 mb-4">
     <input type="radio" name="my-accordion-3" />
     <div class="collapse-title font-semibold">explain arrow functions and how they are different from regular functions?</div>
     <div class="collapse-content text-sm">Go to "My Account" settings and select "Edit Profile" to make changes.</div>
   </div>
   <!-- accordion 4 -->
-  <div class="collapse collapse-plus bg-base-100 border border-base-300">
+  <div class="collapse collapse-plus bg-base-100 border border-base-300 mb-4">
     <input type="radio" name="my-accordion-3" />
     <div class="collapse-title font-semibold">explain arrow functions and how they are different from regular functions?</div>
     <div class="collapse-content text-sm">Go to "My Account" settings and select "Edit Profile" to make changes.</div>
   </div>
   <!-- accordion 5 -->
-  <div class="collapse collapse-plus bg-base-100 border border-base-300">
+  <div class="collapse collapse-plus bg-base-100 border border-base-300 mb-4">
     <input type="radio" name="my-accordion-3" />
     <div class="collapse-title font-semibold">how closures work in JavaScript?</div>
     <div class="collapse-content text-sm">Go to "My Account" settings and select "Edit Profile" to make changes.</div>
