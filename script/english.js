@@ -1,5 +1,6 @@
 document.getElementById("navbar").style.display = "none";
 document.getElementById("faq").style.display = "none";
+document.getElementById("learn-vocab").style.display = "none";
 // document.getElementById('p').style.display='none'
 
 // --------login--------
@@ -27,6 +28,11 @@ document.getElementById("login-btn").addEventListener("click", () => {
  
 });
 
+// -------faq--------
 document.getElementById('btn-faq').addEventListener('click',()=>{
 document.getElementById("faq").scrollIntoView({behavior:"smooth"})
+})
+// ---------vocab------------
+document.getElementById('btn-learn').addEventListener('click',()=>{
+document.getElementById("learn-vocab").scrollIntoView({behavior:"smooth"})
 })
