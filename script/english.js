@@ -63,7 +63,9 @@ const loadBtn = (lessonName) => {
     button.innerHTML = `<i class="fa-solid fa-book-open mt-[5px]"></i> Lesson-${btn.level_no}`;
     button.classList.add("btn", "btn-outline", "btn-primary");
 
-    button.addEventListener("click", () => loadWords(btn.level_no));
+    button.addEventListener("click", function () {
+      loadWords(btn.level_no);
+    }); 
 
     btnContainer.appendChild(button);
 
@@ -77,7 +79,11 @@ const loadBtn = (lessonName) => {
 const loadWords = (level) => {
   fetch(`https://openapi.programming-hero.com/api/level/${level}`)
     .then((res) => res.json())
-    .then((data) => displayWords(data.data))
+    .then((data) => {
+      const clickedBtn=document.getElementById(`btn-${level}`)
+      console.log(clickedBtn)
+      displayWords(data.data)
+    })
     .catch((error) => console.log("error:", error));
 };
 
@@ -87,9 +93,9 @@ const displayWords = (words) => {
   cardsContainer.innerHTML = "";
 
   if (words.length == 0) {
-    console.log("hello");
+    // console.log("hello");
     displayWords.innerHTML = `
-<div class="flex flex-col items-center justify-center py-5">
+<div class="">
         <img src="assets/alert-error.png" alt="">
         <p class=" text-[10px] text-[#79716B] mb-3">এই Lesson এ এখনো কোন Vocabulary যুক্ত করা হয়নি।</p>
         <h3 class=" text-xl font-semibold">নেক্সট Lesson এ যান</h3>
