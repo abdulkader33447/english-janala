@@ -1,6 +1,10 @@
-// document.getElementById("navbar").style.display = "none";
-// document.getElementById("faq").style.display = "none";
-// document.getElementById("learn-vocab").style.display = "none";
+document.getElementById("footer").style.display = "block";
+
+document.getElementById("navbar").style.display = "none";
+
+document.getElementById("faq").style.display = "none";
+
+document.getElementById("learn-vocab").style.display = "none";
 document.getElementById("cards-container").style.display = "none";
 
 
@@ -37,53 +41,63 @@ document.getElementById("btn-learn").addEventListener("click", () => {
 });
 
 //-------------- dynamic btn-------------
-const vocabButton= ()=> {
+const vocabButton = () => {
   fetch("https://openapi.programming-hero.com/api/levels/all")
     .then((res) => res.json())
     .then((data) => loadBtn(data.data))
     .catch((error) => console.log("error:", error));
-}
-
+};
 
 const loadBtn = (lessonName) => {
-  // console.log(lessonName)
   const btnContainer = document.getElementById("btn-container");
 
-  for (let btn of lessonName) {
-    // console.log(btn)
-    const btnDiv = document.createElement("div");
-    btnDiv.innerHTML = `
-    <button onclick="wordsCard(${btn.id})" id="btn-${btn.id}" class="btn btn-outline btn-primary"><i class="fa-solid fa-book-open mt-[5px]"></i>${btn.lessonName}</button>
-    `;
-    //---- append the element-----
-    btnContainer.append(btnDiv);
-  }
+  btnContainer.innerHTML = ""; 
+
+  lessonName.forEach((btn) => {
+    const button = document.createElement("button"); 
+    button.id = `btn-${btn.id}`; 
+
+    button.innerHTML = `<i class="fa-solid fa-book-open mt-[5px]"></i> Lesson-${btn.level_no}`;
+    button.classList.add("btn", "btn-outline", "btn-primary");
+    button.addEventListener("click", () => loadWords(btn.level)); 
+
+    button.addEventListener("click", () => loadWords(btn.level_no));
+
+    btnContainer.appendChild(button);
+  });
 };
+
+document.getElementById("cards-container").style.display = "block";
+
+
 // loadBtn()
 
+//------load words when clicked lesson btn--------
+const loadWords = (level) => {
+  fetch(`https://openapi.programming-hero.com/api/level/${level}`)
+    .then((res) => res.json())
+    .then((data) => displayWords(data.data))
+    .catch((error) => console.log("error:", error));
+};
 
+const displayWords = (words) => {
+  const cardsContainer = document.getElementById("cards-container");
 
-// ----------load words when clicked lesson btn--------
-const words=()=>{
-  fetch(`https://openapi.programming-hero.com/api/level/`)
-  .then((res)=>res.json())
-  .then((data)=>console.log(data.data))
-  .catch((error) => console.log("error:", error));
-  
-}
-const wordsCard=(cards)=>{
-  const carsContainer= document.getElementById('cards-container');
-  for(let card of cards){
+  cardsContainer.innerHTML = "";
 
-    const cardsDiv=document.createElement("div");
-    cardsDiv.innerHTML=`
-    <div id="card${card.id}" class="card w-96 bg-base-100 card-xl">
-        <div class="card-body">
-          <div class="hover:bg-[#1A91FF1A] p-5 rounded-lg">
+  words.forEach((word) => {
+    // console.log(word);
+
+    const cardsDiv = document.createElement("div");
+
+    cardsDiv.innerHTML = `
+    <div id="" class="p-5 rounded-lg w-96 h-56 bg-base-100 card-xl">
+        <div class="">
+          <div class="hover:bg-[#1A91FF1A] p-2 rounded-lg">
             <div class="flex flex-col gap-3 items-center mb-7">
-              <h2 class="card-title">Xlarge Card</h2>
-            <p>A card component has a figure, a body part, and inside body there are title and actions parts</p>
-            <h2 class="card-title">Xlarge Card</h2>
+              <h2 class="card-title">${word.word}</h2>
+            <p>mining/pronunciation</p>
+            <h2 class="card-title text-base">${word.meaning}/${word.pronunciation}</h2>
             </div>
             <div class="justify-between  card-actions">
               <i id="info" class="fa-solid fa-circle-info p-2 bg-[#1A91FF1A] rounded-lg cursor-pointer"></i>
@@ -93,11 +107,18 @@ const wordsCard=(cards)=>{
         </div>
      </div>
     `;
-carsContainer.append(cardsDiv)
-    // console.log(card)
-  }
+
+    cardsContainer.append(cardsDiv);
+  });
+};
+const loadLessonWord=()=>{
+  console.log('level')
+
 }
-words()
+
+
 
 vocabButton();
+// displayWords();
+
 // words()
