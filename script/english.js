@@ -5,9 +5,10 @@ document.getElementById("navbar").style.display = "none";
 document.getElementById("faq").style.display = "none";
 
 document.getElementById("learn-vocab").style.display = "none";
+
 document.getElementById("cards-container").style.display = "none";
 
-
+document.getElementById("no-words").style.display = "none";
 
 // --------login--------
 document.getElementById("login-btn").addEventListener("click", () => {
@@ -24,6 +25,8 @@ document.getElementById("login-btn").addEventListener("click", () => {
     document.getElementById("navbar").style.display = "block";
     document.getElementById("faq").style.display = "block";
     document.getElementById("learn-vocab").style.display = "block";
+
+    document.getElementById("footer").style.display = "block";
 
     // console.log("hello");
   } else {
@@ -51,24 +54,22 @@ const vocabButton = () => {
 const loadBtn = (lessonName) => {
   const btnContainer = document.getElementById("btn-container");
 
-  btnContainer.innerHTML = ""; 
+  btnContainer.innerHTML = "";
 
   lessonName.forEach((btn) => {
-    const button = document.createElement("button"); 
-    button.id = `btn-${btn.id}`; 
+    const button = document.createElement("button");
+    button.id = `btn-${btn.id}`;
 
     button.innerHTML = `<i class="fa-solid fa-book-open mt-[5px]"></i> Lesson-${btn.level_no}`;
     button.classList.add("btn", "btn-outline", "btn-primary");
-    button.addEventListener("click", () => loadWords(btn.level)); 
 
     button.addEventListener("click", () => loadWords(btn.level_no));
 
     btnContainer.appendChild(button);
+
+    document.getElementById("cards-container").style.display = "block";
   });
 };
-
-document.getElementById("cards-container").style.display = "block";
-
 
 // loadBtn()
 
@@ -85,13 +86,30 @@ const displayWords = (words) => {
 
   cardsContainer.innerHTML = "";
 
+  if (words.length == 0) {
+    console.log("hello");
+    displayWords.innerHTML = `
+<div class="flex flex-col items-center justify-center py-5">
+        <img src="assets/alert-error.png" alt="">
+        <p class=" text-[10px] text-[#79716B] mb-3">এই Lesson এ এখনো কোন Vocabulary যুক্ত করা হয়নি।</p>
+        <h3 class=" text-xl font-semibold">নেক্সট Lesson এ যান</h3>
+      </div>
+`;
+    return;
+  }
+
+  cardsContainer.className = "grid grid-cols-3 gap-4 p-4";
+
+  document.getElementById("initial-text").style.display = "none";
+
   words.forEach((word) => {
     // console.log(word);
 
     const cardsDiv = document.createElement("div");
 
     cardsDiv.innerHTML = `
-    <div id="" class="p-5 rounded-lg w-96 h-56 bg-base-100 card-xl">
+   <div class="grid grid-cols-2">
+    <div id="" class="p-5  rounded-lg w-96 h-56 bg-base-100 card-xl">
         <div class="">
           <div class="hover:bg-[#1A91FF1A] p-2 rounded-lg">
             <div class="flex flex-col gap-3 items-center mb-7">
@@ -106,17 +124,15 @@ const displayWords = (words) => {
           </div>
         </div>
      </div>
+   </div>
     `;
 
-    cardsContainer.append(cardsDiv);
+    cardsContainer.appendChild(cardsDiv);
   });
 };
-const loadLessonWord=()=>{
-  console.log('level')
-
-}
-
-
+const loadLessonWord = () => {
+  console.log("level");
+};
 
 vocabButton();
 // displayWords();
